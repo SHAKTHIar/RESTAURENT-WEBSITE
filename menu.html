@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | AR Restaurant - Luxury South Indian Dining</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        /* Menu Specific CSS-only Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-8);
+            flex-wrap: wrap;
+        }
+
+        .tab-input {
+            display: none;
+        }
+
+        .tab-label {
+            padding: var(--space-2) var(--space-4);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all var(--speed-med) var(--ease);
+            color: var(--body-text);
+            opacity: 0.6;
+        }
+
+        .tab-label:hover {
+            opacity: 1;
+            color: var(--primary-maroon);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInUp var(--speed-med) var(--ease) forwards;
+        }
+
+        /* Logic for switching tabs */
+        #tab1:checked~.tabs label[for="tab1"],
+        #tab2:checked~.tabs label[for="tab2"],
+        #tab3:checked~.tabs label[for="tab3"],
+        #tab4:checked~.tabs label[for="tab4"] {
+            opacity: 1;
+            color: var(--primary-maroon);
+            border-bottom-color: var(--secondary-gold);
+        }
+
+        #tab1:checked~#content1,
+        #tab2:checked~#content2,
+        #tab3:checked~#content3,
+        #tab4:checked~#content4 {
+            display: block;
+        }
+
+        /* Menu Item Styling */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid rgba(197, 165, 114, 0.1);
+        }
+
+        .menu-details h4 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .menu-details p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        .menu-price {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--secondary-gold);
+            font-size: 1.1rem;
+        }
+
+        .dietary-icons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dietary-icons img {
+            width: 18px;
+            height: 18px;
+            opacity: 0.7;
+        }
+
+        /* Tables */
+        .tasting-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-4);
+            background: var(--white);
+            border: 1px solid rgba(197, 165, 114, 0.2);
+        }
+
+        .tasting-table th,
+        .tasting-table td {
+            padding: var(--space-3);
+            text-align: left;
+            border-bottom: 1px solid rgba(197, 165, 114, 0.1);
+        }
+
+        .tasting-table th {
+            background-color: var(--primary-maroon);
+            color: var(--white);
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tasting-table tr:nth-child(even) {
+            background-color: rgba(247, 243, 233, 0.5);
+        }
+
+        .tasting-table tr:hover {
+            background-color: rgba(197, 165, 114, 0.1);
+            transition: background var(--speed-fast) var(--ease);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">AR RESTAURANT</a>
+            <input type="checkbox" id="nav-toggle">
+            <label for="nav-toggle" class="nav-label"><span></span></label>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="menu.html" class="active">Menu</a>
+                <a href="about.html">Our Story</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="reservations.html">Reservations</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container section-padding">
+        <div class="text-center" style="margin-bottom: var(--space-8);">
+            <h2>A Culinary Journey</h2>
+            <p style="margin: 0 auto;">Explore our meticulously crafted menu, where traditional South Indian heritage
+                meets modern culinary artistry.</p>
+        </div>
+
+        <!-- CSS-only Tabs -->
+        <input type="radio" name="menu-tabs" id="tab1" class="tab-input" checked>
+        <input type="radio" name="menu-tabs" id="tab2" class="tab-input">
+        <input type="radio" name="menu-tabs" id="tab3" class="tab-input">
+        <input type="radio" name="menu-tabs" id="tab4" class="tab-input">
+
+        <div class="tabs">
+            <label for="tab1" class="tab-label">Appetizers</label>
+            <label for="tab2" class="tab-label">Main Courses</label>
+            <label for="tab3" class="tab-label">Desserts</label>
+            <label for="tab4" class="tab-label">Tasting Menu</label>
+        </div>
+
+        <!-- Content Panels -->
+        <div id="content1" class="tab-content">
+            <div class="grid grid-2">
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Kuzhali's Masala Vada</h4>
+                        <p>Crispy lentil patties infused with curry leaves and fennel.</p>
+                        <div class="dietary-icons">
+                            <img src="icons/vegetarian.svg" alt="Vegetarian">
+                            <img src="icons/spice-mild.svg" alt="Mild Spice">
+                        </div>
+                    </div>
+                    <div class="menu-price">₹450</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Guntur Chilli Prawns</h4>
+                        <p>Flaming tiger prawns tossed in sun-dried Guntur chillies.</p>
+                        <div class="dietary-icons">
+                            <img src="icons/spice-hot.svg" alt="Hot Spice">
+                        </div>
+                    </div>
+                    <div class="menu-price">₹850</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Chettinad Beetroot Tikki</h4>
+                        <p>Earthy beetroot galettes with hand-ground Chettinad spices.</p>
+                        <div class="dietary-icons">
+                            <img src="icons/vegetarian.svg" alt="Vegetarian">
+                            <img src="icons/gluten-free.svg" alt="Gluten Free">
+                        </div>
+                    </div>
+                    <div class="menu-price">₹525</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Madurai Bun Parotta</h4>
+                        <p>Soft, multi-layered flaky bread served with spicy vegetable salna.</p>
+                        <div class="dietary-icons">
+                            <img src="icons/vegetarian.svg" alt="Vegetarian">
+                            <img src="icons/spice-mild.svg" alt="Mild Spice">
+                        </div>
+                    </div>
+                    <div class="menu-price">₹350</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content2" class="tab-content">
+            <div class="grid grid-2">
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Royal Arcot Mutton Curry</h4>
+                        <p>Slow-cooked tender lamb in a rich, nut-based gravy.</p>
+                        <div class="dietary-icons">
+                            <img src="icons/spice-medium.svg" alt="Medium Spice">
+                        </div>
+                    </div>
+                    <div class="menu-price">₹1,250</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Malabar Coconut Sea Bass</h4>
+                        <p>Fresh catch poached in tempered coconut milk and raw mango.</p>
+                        <div class="dietary-icons">
+                            <img src="icons/gluten-free.svg" alt="Gluten Free">
+                        </div>
+                    </div>
+                    <div class="menu-price">₹1,450</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content3" class="tab-content">
+            <div class="grid grid-2">
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Elaneer Payasam</h4>
+                        <p>Tender coconut pulp chilled in cardamom-infused milk.</p>
+                        <div class="dietary-icons">
+                            <img src="icons/vegetarian.svg" alt="Vegetarian">
+                        </div>
+                    </div>
+                    <div class="menu-price">₹375</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-details">
+                        <h4>Jaggery & Ginger Soufflé</h4>
+                        <p>A light, airy fusion dessert with organic palm jaggery.</p>
+                        <div class="dietary-icons">
+                            <img src="icons/vegetarian.svg" alt="Vegetarian">
+                        </div>
+                    </div>
+                    <div class="menu-price">₹425</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content4" class="tab-content">
+            <h3>Chef's Heritage Tasting Menu</h3>
+            <p>A curated seven-course experience showcasing the best of AR Restaurant.</p>
+            <table class="tasting-table">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Dish</th>
+                        <th>Description</th>
+                        <th>Wine Pairing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Amuse Bouche</td>
+                        <td>Spiced rasam foam with sourdough crisp.</td>
+                        <td>Chenin Blanc</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Starters</td>
+                        <td>Trio of heritage vadas with seasonal chutneys.</td>
+                        <td>Rosé</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Seafood</td>
+                        <td>Clay-oven roasted scallops in Malabar spice.</td>
+                        <td>Chardonnay</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Palate Cleanser</td>
+                        <td>Raw mango and mint sorbet.</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Main Course</td>
+                        <td>A choice of Royal Arcot Mutton or Heritage Thali.</td>
+                        <td>Shiraz</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Pre-Dessert</td>
+                        <td>Palmyra fruit segments with ginger honey.</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Grand Finale</td>
+                        <td>Elaneer Payasam served in crystal.</td>
+                        <td>Riesling</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer
+        style="background-color: var(--primary-maroon); color: var(--white); padding: var(--space-8) 0; margin-top: var(--space-12);">
+        <div class="container grid grid-3">
+            <div>
+                <h4 style="color: var(--secondary-gold);">AR RESTAURANT</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Heritage Elevated to Art. Chennai's premier destination for
+                    luxury South Indian dining.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary-gold);">LOCATION</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">123 Luxury Lane, Nungambakkam<br>Chennai, Tamil Nadu 600034
+                </p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary-gold);">CONNECT</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Reservations: +91 44 2345 6789<br>Email:
+                    info@arrestaurant.com</p>
+            </div>
+        </div>
+        <div class="container text-center"
+            style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; opacity: 0.6;">
+            &copy; 2026 AR Restaurant. All rights reserved. Pure HTML/CSS Excellence.
+        </div>
+    </footer>
+
+</body>
+
+</html>

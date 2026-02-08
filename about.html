@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | AR Restaurant - Luxury South Indian Dining</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        /* Timeline Styling */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: var(--space-8) auto;
+            padding: var(--space-4);
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: var(--secondary-gold);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: var(--space-2) var(--space-6);
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-ivory);
+            border: 2px solid var(--primary-maroon);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+            text-align: right;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .right::after {
+            left: -8px;
+        }
+
+        .timeline-content {
+            padding: var(--space-3);
+            background-color: var(--white);
+            position: relative;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Chef Bio Section */
+        .chef-section {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+            margin-top: var(--space-12);
+        }
+
+        .chef-image {
+            flex: 1;
+            border: 10px solid var(--white);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .chef-bio {
+            flex: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+                text-align: left;
+            }
+
+            .timeline-item::after {
+                left: 23px;
+            }
+
+            .left {
+                left: 0;
+            }
+
+            .chef-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">AR RESTAURANT</a>
+            <input type="checkbox" id="nav-toggle">
+            <label for="nav-toggle" class="nav-label"><span></span></label>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html" class="active">Our Story</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="reservations.html">Reservations</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container section-padding">
+        <div class="text-center">
+            <h2>Heritage Elevated</h2>
+            <p style="max-width: 800px; margin: 0 auto;">Founded on the principles of authenticity and excellence, AR
+                Restaurant is a tribute to the culinary riches of South India.</p>
+        </div>
+
+        <!-- Timeline Section -->
+        <section class="timeline">
+            <div class="timeline-item left fade-in">
+                <div class="timeline-content">
+                    <h4 style="color: var(--secondary-gold);">2015</h4>
+                    <p>The Vision: Our founders embarked on a journey across Tamil Nadu to document forgotten royal
+                        recipes.</p>
+                </div>
+            </div>
+            <div class="timeline-item right fade-in delay-1">
+                <div class="timeline-content">
+                    <h4 style="color: var(--secondary-gold);">2018</h4>
+                    <p>The Opening: AR Restaurant opened its doors in Chennai, blending traditional tastes with luxury
+                        service.</p>
+                </div>
+            </div>
+            <div class="timeline-item left fade-in delay-2">
+                <div class="timeline-content">
+                    <h4 style="color: var(--secondary-gold);">2022</h4>
+                    <p>Culinary Award: Recognized as Chennai's Premier Luxury Dining Experience by the Heritage
+                        Foundation.</p>
+                </div>
+            </div>
+            <div class="timeline-item right fade-in delay-3">
+                <div class="timeline-content">
+                    <h4 style="color: var(--secondary-gold);">Today</h4>
+                    <p>Continuing the legacy of refinement, innovation, and unwavering hospitality.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chef Section -->
+        <section class="chef-section">
+            <div class="chef-image fade-in">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80"
+                    alt="Executive Chef Anirudh">
+            </div>
+            <div class="chef-bio fade-in delay-1">
+                <h3>Chef Anirudh Rao</h3>
+                <p
+                    style="font-family: var(--font-heading); font-style: italic; font-size: 1.2rem; color: var(--secondary-gold);">
+                    "Tradition is not the worship of ashes, but the preservation of fire."</p>
+                <p>With over two decades of experience in Michelin-starred kitchens across Europe and a deep-rooted
+                    passion for his South Indian heritage, Chef Anirudh brings a unique perspective to AR Restaurant.
+                </p>
+                <p>His philosophy centers on 'Honest Ingredients'—sourcing only from local organic farmers who respect
+                    the land. Every spice at AR is hand-pounded in-house to preserve the volatile oils that define
+                    authentic South Indian flavor.</p>
+            </div>
+        </section>
+
+        <!-- Sourcing Philosophy -->
+        <section class="section-padding"
+            style="margin-top: var(--space-8); border-top: 1px solid rgba(197, 165, 114, 0.2);">
+            <div class="grid grid-3">
+                <div class="text-center fade-in">
+                    <h4 style="color: var(--secondary-gold);">LOCAL SOURCING</h4>
+                    <p style="font-size: 0.9rem;">We partner with artisan farmers in the Tanjore delta for our heirloom
+                        rice and grains.</p>
+                </div>
+                <div class="text-center fade-in delay-1">
+                    <h4 style="color: var(--secondary-gold);">ANCIENT METHODS</h4>
+                    <p style="font-size: 0.9rem;">Using stone grinders and clay pots to ensure flavors are developed as
+                        nature intended.</p>
+                </div>
+                <div class="text-center fade-in delay-2">
+                    <h4 style="color: var(--secondary-gold);">CULTURAL PRESERVATION</h4>
+                    <p style="font-size: 0.9rem;">A portion of our proceeds supports the preservation of Tamil folk art
+                        and music.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background-color: var(--primary-maroon); color: var(--white); padding: var(--space-8) 0;">
+        <div class="container grid grid-3">
+            <div>
+                <h4 style="color: var(--secondary-gold);">AR RESTAURANT</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Heritage Elevated to Art. Chennai's premier destination for
+                    luxury South Indian dining.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary-gold);">LOCATION</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">123 Luxury Lane, Nungambakkam<br>Chennai, Tamil Nadu 600034
+                </p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary-gold);">CONNECT</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Reservations: +91 44 2345 6789<br>Email:
+                    info@arrestaurant.com</p>
+            </div>
+        </div>
+        <div class="container text-center"
+            style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; opacity: 0.6;">
+            &copy; 2026 AR Restaurant. All rights reserved. Pure HTML/CSS Excellence.
+        </div>
+    </footer>
+
+</body>
+
+</html>

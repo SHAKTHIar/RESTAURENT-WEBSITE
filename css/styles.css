@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@400;700;900&display=swap');
+
+:root {
+    /* Color Palette */
+    --primary-maroon: #8B0027;
+    --primary-maroon-rgb: 139, 0, 39;
+    --secondary-gold: #C5A572;
+    --secondary-gold-rgb: 197, 165, 114;
+    --bg-ivory: #F7F3E9;
+    --text-bronze: #614B3A;
+    --white: #FFFFFF;
+    --black: #000000;
+
+    /* Semantic Colors */
+    --accent: var(--secondary-gold);
+    --body-text: var(--text-bronze);
+    --heading-text: var(--primary-maroon);
+
+    /* Spacing System (8px baseline) */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-6: 48px;
+    --space-8: 64px;
+    --space-12: 96px;
+    --space-16: 128px;
+
+    /* Typography Scale */
+    --font-display: 'Playfair Display', serif;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Lora', serif;
+
+    /* Transition Speeds */
+    --speed-fast: 300ms;
+    --speed-med: 400ms;
+    --speed-slow: 600ms;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-ivory);
+    background-image: url('../images/patterns/diamond-texture.svg');
+    background-attachment: fixed;
+    color: var(--body-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Generic Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--heading-text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-2);
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-family: var(--font-heading);
+}
+
+h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-family: var(--font-heading);
+}
+
+p {
+    margin-bottom: var(--space-2);
+    max-width: 70ch;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--speed-fast) var(--ease);
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    height: auto;
+}
+
+/* Utility Classes */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: var(--space-12) 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: var(--space-8) 0;
+    }
+}

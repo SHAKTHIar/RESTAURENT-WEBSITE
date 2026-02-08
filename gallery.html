@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | AR Restaurant - Luxury South Indian Dining</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        /* Filter Logic */
+        .filter-controls {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-8);
+        }
+
+        .gallery-filter {
+            display: none;
+        }
+
+        .filter-label {
+            padding: var(--space-1) var(--space-3);
+            border: 1px solid var(--secondary-gold);
+            cursor: pointer;
+            font-family: var(--font-heading);
+            transition: all var(--speed-fast) var(--ease);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        #filter-all:checked~.filter-controls label[for="filter-all"],
+        #filter-food:checked~.filter-controls label[for="filter-food"],
+        #filter-interior:checked~.filter-controls label[for="filter-interior"] {
+            background-color: var(--secondary-gold);
+            color: var(--white);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-3);
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            transition: transform var(--speed-med) var(--ease);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--speed-slow) var(--ease);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 0, 39, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--speed-med) var(--ease);
+            color: var(--white);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            text-align: center;
+            padding: var(--space-2);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Filter visibility */
+        #filter-food:checked~.gallery-grid .gallery-item:not(.food),
+        #filter-interior:checked~.gallery-grid .gallery-item:not(.interior) {
+            display: none;
+        }
+
+        /* Lightbox Hack */
+        .lightbox-toggle {
+            display: none;
+        }
+
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+        }
+
+        .lightbox-toggle:checked+.lightbox-overlay {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">AR RESTAURANT</a>
+            <input type="checkbox" id="nav-toggle">
+            <label for="nav-toggle" class="nav-label"><span></span></label>
+            <nav class="main-nav">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">Our Story</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="reservations.html">Reservations</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container section-padding">
+        <div class="text-center" style="margin-bottom: var(--space-8);">
+            <h2>A Visual Feast</h2>
+            <p>Step inside the world of AR Restaurant, where every frame captures the essence of luxury and heritage.
+            </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <input type="radio" name="gallery" id="filter-all" class="gallery-filter" checked>
+        <input type="radio" name="gallery" id="filter-food" class="gallery-filter">
+        <input type="radio" name="gallery" id="filter-interior" class="gallery-filter">
+
+        <div class="filter-controls">
+            <label for="filter-all" class="filter-label">All</label>
+            <label for="filter-food" class="filter-label">Cuisine</label>
+            <label for="filter-interior" class="filter-label">Ambiance</label>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+            <!-- Item 1 -->
+            <label class="gallery-item food fade-in">
+                <input type="checkbox" class="lightbox-toggle">
+                <div class="lightbox-overlay">
+                    <div class="lightbox-content">
+                        <span class="close-btn">&times;</span>
+                        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=80"
+                            alt="Dish 1">
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80"
+                    alt="Dish 1">
+                <div class="gallery-overlay">Signature Seafood Platter</div>
+            </label>
+
+            <!-- Item 2 -->
+            <label class="gallery-item interior fade-in delay-1">
+                <input type="checkbox" class="lightbox-toggle">
+                <div class="lightbox-overlay">
+                    <div class="lightbox-content">
+                        <span class="close-btn">&times;</span>
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
+                            alt="Interior 1">
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80"
+                    alt="Interior 1">
+                <div class="gallery-overlay">The Main Dining Hall</div>
+            </label>
+
+            <!-- Item 3 -->
+            <label class="gallery-item food fade-in delay-2">
+                <input type="checkbox" class="lightbox-toggle">
+                <div class="lightbox-overlay">
+                    <div class="lightbox-content">
+                        <span class="close-btn">&times;</span>
+                        <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=1200&q=80"
+                            alt="Dish 2">
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=600&q=80"
+                    alt="Dish 2">
+                <div class="gallery-overlay">Traditional Masala Vada</div>
+            </label>
+
+            <!-- Item 4 -->
+            <label class="gallery-item interior fade-in delay-3">
+                <input type="checkbox" class="lightbox-toggle">
+                <div class="lightbox-overlay">
+                    <div class="lightbox-content">
+                        <span class="close-btn">&times;</span>
+                        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80"
+                            alt="Interior 2">
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=600&q=80"
+                    alt="Interior 2">
+                <div class="gallery-overlay">Private Chamber</div>
+            </label>
+
+            <!-- Item 5 -->
+            <label class="gallery-item food fade-in">
+                <input type="checkbox" class="lightbox-toggle">
+                <div class="lightbox-overlay">
+                    <div class="lightbox-content">
+                        <span class="close-btn">&times;</span>
+                        <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=1200&q=80"
+                            alt="Dish 3">
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=600&q=80"
+                    alt="Dish 3">
+                <div class="gallery-overlay">Royal Arcot Curry</div>
+            </label>
+
+            <!-- Item 6 -->
+            <label class="gallery-item interior fade-in delay-1">
+                <input type="checkbox" class="lightbox-toggle">
+                <div class="lightbox-overlay">
+                    <div class="lightbox-content">
+                        <span class="close-btn">&times;</span>
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80"
+                            alt="Interior 3">
+                    </div>
+                </div>
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80"
+                    alt="Interior 3">
+                <div class="gallery-overlay">Evening Ambiance</div>
+            </label>
+        </div>
+    </main>
+
+    <footer
+        style="background-color: var(--primary-maroon); color: var(--white); padding: var(--space-8) 0; margin-top: var(--space-12);">
+        <div class="container grid grid-3">
+            <div>
+                <h4 style="color: var(--secondary-gold);">AR RESTAURANT</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Heritage Elevated to Art. Chennai's premier destination for
+                    luxury South Indian dining.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary-gold);">LOCATION</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">123 Luxury Lane, Nungambakkam<br>Chennai, Tamil Nadu 600034
+                </p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary-gold);">CONNECT</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Reservations: +91 44 2345 6789<br>Email:
+                    info@arrestaurant.com</p>
+            </div>
+        </div>
+        <div class="container text-center"
+            style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; opacity: 0.6;">
+            &copy; 2026 AR Restaurant. All rights reserved. Pure HTML/CSS Excellence.
+        </div>
+    </footer>
+
+</body>
+
+</html>

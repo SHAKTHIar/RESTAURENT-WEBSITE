@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Restaurant | Heritage Elevated to Art</title>
+    <meta name="description"
+        content="Experience the pinnacle of Chennai's fine dining at AR Restaurant. Traditional South Indian culinary artistry meets contemporary luxury.">
+
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">AR RESTAURANT</a>
+
+            <input type="checkbox" id="nav-toggle">
+            <label for="nav-toggle" class="nav-label">
+                <span></span>
+            </label>
+
+            <nav class="main-nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">Our Story</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="reservations.html">Reservations</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <!-- Simulated Ken Burns Background using CSS Pattern & Gradient -->
+            <div class="ken-burns"
+                style="background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(139,0,39,0.3)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80') center/cover;">
+            </div>
+
+            <div class="container hero-content">
+                <h1 class="fade-in">AR RESTAURANT</h1>
+                <p class="fade-in delay-1"
+                    style="font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: 4px;">HERITAGE ELEVATED
+                    TO ART</p>
+                <div class="fade-in delay-2" style="margin-top: var(--space-4);">
+                    <a href="reservations.html" class="btn btn-primary">Reserve a Table</a>
+                    <a href="menu.html" class="btn btn-outline"
+                        style="color: var(--white); margin-left: var(--space-2);">Explore Menu</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="section-padding">
+            <div class="container text-center">
+                <h2 class="fade-in">A Symphony of Flavors</h2>
+                <div class="fade-in delay-1" style="margin: 0 auto; max-width: 800px;">
+                    <p>AR Restaurant positions itself at the intersection of heritage and modernity, honoring the
+                        time-tested recipes and cooking techniques passed down through generations of Chennai's culinary
+                        masters.</p>
+                    <p>Our kitchen celebrates the rich tapestry of South Indian ingredients, presented with the
+                        refinement expected of contemporary fine dining. From stone-ground spices to clay-pot slow
+                        cooking, every dish tells a story of cultural preservation and artistic innovation.</p>
+                    <p>We invite you to experience an atmosphere of refined elegance, where every detail—from the
+                        bespoke table settings to the ambient lighting—is designed to make your visit unforgettable.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Previews -->
+        <section class="section-padding" style="background-color: rgba(197, 165, 114, 0.05);">
+            <div class="container">
+                <div class="grid grid-2">
+                    <!-- Category 1 -->
+                    <div class="card fade-in">
+                        <div
+                            style="height: 300px; background: url('https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80') center/cover; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4); border-bottom: 2px solid var(--secondary-gold);">
+                        </div>
+                        <h3>Traditional Specialties</h3>
+                        <p>Time-honored recipes from the royal kitchens of South India, prepared with hand-pounded
+                            spices.</p>
+                        <a href="menu.html" class="btn btn-outline">View Details</a>
+                    </div>
+                    <!-- Category 2 -->
+                    <div class="card fade-in delay-1">
+                        <div
+                            style="height: 300px; background: url('https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80') center/cover; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4); border-bottom: 2px solid var(--secondary-gold);">
+                        </div>
+                        <h3>Contemporary Creations</h3>
+                        <p>Modern interpretations of classical favorites, where innovation meets tradition on every
+                            plate.</p>
+                        <a href="menu.html" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-2" style="margin-top: var(--space-4);">
+                    <!-- Category 3 -->
+                    <div class="card fade-in delay-2">
+                        <div
+                            style="height: 300px; background: url('https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80') center/cover; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4); border-bottom: 20px solid var(--secondary-gold);">
+                        </div>
+                        <h3>Artisan Desserts</h3>
+                        <p>A sweet conclusion to your journey, featuring exotic fruits and traditional confections.</p>
+                        <a href="menu.html" class="btn btn-outline">View Details</a>
+                    </div>
+                    <!-- Category 4 -->
+                    <div class="card fade-in delay-3">
+                        <div
+                            style="height: 300px; background: url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80') center/cover; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4); border-bottom: 2px solid var(--secondary-gold);">
+                        </div>
+                        <h3>Curated Beverages</h3>
+                        <p>Sophisticated pairings including regional coffee blends and house-crafted botanical
+                            infusions.</p>
+                        <a href="menu.html" class="btn btn-outline">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        style="background-color: var(--primary-maroon); color: var(--white); padding: var(--space-8) 0; margin-top: var(--space-12);">
+        <div class="container grid grid-3">
+            <div>
+                <h4 style="color: var(--secondary-gold);">AR RESTAURANT</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Heritage Elevated to Art. Chennai's premier destination for
+                    luxury South Indian dining.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary-gold);">LOCATION</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">123 Luxury Lane, Nungambakkam<br>Chennai, Tamil Nadu 600034
+                </p>
+            </div>
+            <div>
+                <h4 style="color: var(--secondary-gold);">CONNECT</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Reservations: +91 44 2345 6789<br>Email:
+                    info@arrestaurant.com</p>
+            </div>
+        </div>
+        <div class="container text-center"
+            style="margin-top: var(--space-8); padding-top: var(--space-4); border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; opacity: 0.6;">
+            &copy; 2026 AR Restaurant. All rights reserved. Pure HTML/CSS Excellence.
+        </div>
+    </footer>
+
+</body>
+
+</html>
